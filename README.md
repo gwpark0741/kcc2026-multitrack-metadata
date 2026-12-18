@@ -1,20 +1,25 @@
 # Automatic Multi-Track Sound Metadata Generation via Hierarchical Video Analysis Using Vision Language Models
 
-[![Paper](https://img.shields.io/badge/Paper-KCC%202026-blue)](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030)
-[![Poster](https://img.shields.io/badge/Poster-PDF-orange)](https://gwpark0741.github.io/assets/slides/kcc-poster.pdf)
-[![Homepage](https://img.shields.io/badge/Homepage-gwpark0741.github.io-green)](https://gwpark0741.github.io)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+Code for the KCC 2026 paper (in Korean):
+**비전 언어 모델(VLM) 기반 계층적 비디오 분석을 통한 멀티트랙 사운드 메타데이터 생성 파이프라인 개발**,
+Korea Computer Congress (KCC) 2026, KIISE.
 
-Official implementation of "Automatic Multi-Track Sound Metadata Generation via Hierarchical Video Analysis Using Vision Language Models", Korea Computer Congress (KCC) 2026.
-The paper is written in Korean.
+Gwangwoong Park, Youngwoo Cho, Suhwan Tcha, Jaewon Choi, Du-Seong Chang. Sogang University.
 
-Gwangwoong Park, Youngwoo Cho, Suhwan Tcha, Jaewon Choi, Du-Seong Chang — Sogang University
+[Paper](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030) | [Poster](https://gwpark0741.github.io/assets/slides/kcc-poster.pdf)
 
-## TL;DR
+## Overview
 
-Existing video-to-audio models produce a single mixed waveform, while sound designers work with separate tracks.
-This pipeline analyzes a video with a vision language model (Gemini) in three steps: a global sound source registry, per-cut sound event inference, and track merging across cuts.
-The output is structured multi-track metadata (source, sound type, event type, timestamps, sound description per track) that a text-to-audio or video-to-audio model can use to generate each track separately.
+Video-to-audio models produce one mixed waveform, but sound designers work with separate tracks.
+This pipeline analyzes a video with a vision language model (Gemini) in three steps:
+
+1. Build a global sound source registry for the whole video.
+2. Infer sound events for each cut.
+3. Merge events into tracks across cuts.
+
+The output is multi-track metadata: for each track, the source, sound type, event type, timestamps
+and a sound description. A text-to-audio or video-to-audio model can use it to generate each track
+separately.
 
 <p align="center">
   <img src="assets/pipeline.png" width="560" alt="Pipeline overview">
@@ -24,7 +29,7 @@ The output is structured multi-track metadata (source, sound type, event type, t
 | Stage | Paper | Code (`prototype/src/v2t_prototype/`) |
 |---|---|---|
 | 01 | Cut detection (PySceneDetect `AdaptiveDetector`) | `preprocessing.py` |
-| 02 | Video upload (Gemini File API, audio removed) | `preprocessing.py`, `gemini_client.py`, `ffmpeg_utils.py` |
+| 02 | Video upload (Gemini Files API, audio removed) | `preprocessing.py`, `gemini_client.py`, `ffmpeg_utils.py` |
 | 03 | Global analysis: sound source registry (`EntityRegistry`) and `cut_mapping` | `agent_a_runtime.py`, `agent_a.py`, `entity_registry.py`, `prompts/agent_a_*.md` |
 | 04 | Per-cut clip generation | `segment_prep.py` |
 | 05 | Per-cut sound event inference (absolute timestamps) | `agent_b_runtime.py`, `agent_b.py`, `prompts/agent_b_*.md` |
@@ -33,7 +38,7 @@ The output is structured multi-track metadata (source, sound type, event type, t
 ## Installation
 
 Requirements: Python ≥ 3.11, [uv](https://docs.astral.sh/uv/), a Gemini API key.
-ffmpeg is taken from the system if available; otherwise the binary bundled with `imageio-ffmpeg` is used.
+ffmpeg is taken from the system if present, otherwise from `imageio-ffmpeg`.
 
 ```bash
 git clone https://github.com/gwpark0741/kcc2026-multitrack-metadata.git
@@ -52,7 +57,7 @@ set -a; source ../.env; set +a
 
 The pipeline takes any video file (`.mp4`, `.mov`, `.mkv`, `.avi`, `.webm`, `.m4v`, `.mpeg`, `.mpg`).
 The paper evaluates 15 videos at three difficulty levels (5 each): two VGGSound clips interleaved a-b-a-b from different classes (easy) or from the same class (medium), and public animation and film clips (hard).
-The evaluation videos are not redistributed in this repository.
+The evaluation videos are not redistributed.
 
 ## Usage
 
@@ -128,12 +133,12 @@ The multi-track metadata is `pipeline_result.track_manifest.tracks` in `stage_06
 
 ## Results
 
-Numbers are copied from the paper.
-The evaluation videos, run outputs, and the scripts for the cut-stability comparison (Table 1) and the registry ablation (Table 7) are not included in this release.
+Numbers from the paper. The evaluation videos, run outputs, and the scripts for the cut-stability
+comparison (Table 1) and the registry ablation (Table 7) are not included.
 
 **Table 1.** Number of detected cuts over three repeated runs (run 1 / 2 / 3).
 
-| Video | PySceneDetect | Gemini 2.5 pro |
+| Video | PySceneDetect | Gemini 2.5 Pro |
 |---|---|---|
 | 1 | 4 / 4 / 4 | 4 / 6 / 6 |
 | 2 | 8 / 8 / 8 | 8 / 4 / 4 |
@@ -161,7 +166,8 @@ The evaluation videos, run outputs, and the scripts for the cut-stability compar
 
 ## Related
 
-[SoundPilot](https://github.com/gwpark0741/soundpilot) is a later agent-based system that builds on this pipeline and routes each track to a text-to-audio or video-to-audio model.
+[SoundPilot](https://github.com/gwpark0741/soundpilot) builds on this pipeline and routes each track to a text-to-audio or
+video-to-audio model.
 
 ## Citation
 
@@ -169,7 +175,7 @@ The evaluation videos, run outputs, and the scripts for the cut-stability compar
 @inproceedings{park2026multitrack,
   title     = {Automatic Multi-Track Sound Metadata Generation via Hierarchical Video Analysis Using Vision Language Models},
   author    = {Park, Gwangwoong and Cho, Youngwoo and Tcha, Suhwan and Choi, Jaewon and Chang, Du-Seong},
-  booktitle = {Proceedings of the Korea Computer Congress (KCC)},
+  booktitle = {Proceedings of the Korea Computer Congress (KCC) 2026},
   publisher = {Korean Institute of Information Scientists and Engineers (KIISE)},
   pages     = {2466--2468},
   year      = {2026},
