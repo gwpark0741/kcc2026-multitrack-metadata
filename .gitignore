@@ -1,0 +1,36 @@
+# OS / editor
+.DS_Store
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.uv-cache/
+build/
+dist/
+*.egg-info/
+
+# Secrets
+.env
+.env.*
+*.env
+!.env.example
+
+# Data and outputs (not committed)
+videos/
+data/
+outputs/
+prototype/runs/
+prototype/reports/
+
+# Media
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav

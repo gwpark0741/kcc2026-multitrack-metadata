@@ -1,0 +1,26 @@
+[project]
+name = "v2t-prototype"
+version = "0.1.0"
+description = "Multi-track sound metadata generation from video with vision language models (KCC 2026)."
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=1.0,<2",
+    "imageio-ffmpeg>=0.6.0",
+    "pydantic>=2.6,<3",
+    "pytest>=8.0",
+    "scenedetect[opencv]>=0.6.7.1",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.11.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/v2t_prototype"]
+dev-mode-dirs = ["src"]
+artifacts = ["src/v2t_prototype/prompts/*.md"]

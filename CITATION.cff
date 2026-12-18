@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Automatic Multi-Track Sound Metadata Generation via Hierarchical Video Analysis Using Vision Language Models"
+authors:
+  - family-names: Park
+    given-names: Gwangwoong
+  - family-names: Cho
+    given-names: Youngwoo
+  - family-names: Tcha
+    given-names: Suhwan
+  - family-names: Choi
+    given-names: Jaewon
+  - family-names: Chang
+    given-names: Du-Seong
+license: MIT
+repository-code: "https://github.com/gwpark0741/kcc2026-multitrack-metadata"
+preferred-citation:
+  type: conference-paper
+  title: "Automatic Multi-Track Sound Metadata Generation via Hierarchical Video Analysis Using Vision Language Models"
+  authors:
+    - family-names: Park
+      given-names: Gwangwoong
+    - family-names: Cho
+      given-names: Youngwoo
+    - family-names: Tcha
+      given-names: Suhwan
+    - family-names: Choi
+      given-names: Jaewon
+    - family-names: Chang
+      given-names: Du-Seong
+  collection-title: "Proceedings of the Korea Computer Congress (KCC)"
+  publisher:
+    name: "Korean Institute of Information Scientists and Engineers (KIISE)"
+  start: 2466
+  end: 2468
+  year: 2026
+  month: 6
+  url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12930030"
+  languages: ["kor"]
